@@ -2,13 +2,20 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Configure STM32",
+      "type": "cmake",
+      "command": "configure",
+      "preset": "${command:cmake.activeConfigurePresetName}"
+    },
+    {
       "label": "Build STM32",
       "type": "process",
       "command": "cube-cmake",
       "args": [
         "--build",
-        "${workspaceFolder}/build/Debug"
+        "${command:cmake.buildDirectory}"
       ],
+      "dependsOn": "Configure STM32",
       "group": {
         "kind": "build",
         "isDefault": true
@@ -24,7 +31,7 @@
         "--connect",
         "port=SWD",
         "--download",
-        "${workspaceFolder}/build/Debug/Micromouse_Fall_2026.elf",
+        "${command:cmake.getLaunchTargetPath}",
         "-v",
         "-rst",
         "--start"
